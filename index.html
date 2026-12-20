@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>XV años de Renata · 05.06.2027</title>
+  <meta name="description" content="Sábado 5 de junio de 2027 · San Pedro Cholula, Puebla.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta property="og:title" content="XV años de Renata · Tienes una invitación">
+  <meta property="og:description" content="05 · 06 · 2027 — Toca la puerta para abrir">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+  </script>
+  <link rel="preload" as="image" href="botanica/fachada.webp">
+  <link rel="preload" as="image" href="botanica/puerta.webp">
+</head>
+<body class="bloqueado">
+
+<!-- ======================= APERTURA: LA PUERTA SE ABRE ======================= -->
+<div class="intro" id="intro">
+  <div class="casa" id="casa">
+    <i class="pared pared-izq"></i><i class="pared pared-der"></i>
+    <div class="fachada">
+      <div class="vano">
+        <i class="luz" id="luz"></i>
+        <div class="hoja izq" id="hoja-izq"><img src="botanica/puerta.webp" alt=""><i></i></div>
+        <div class="hoja der" id="hoja-der"><img src="botanica/puerta.webp" alt=""><i></i></div>
+      </div>
+      <img class="muros" id="muros" src="botanica/fachada.webp" alt="">
+    </div>
+  </div>
+  <div class="ramos" aria-hidden="true">
+    <img class="mata-izq" src="botanica/mata-izq.webp" alt=""><img class="mata-der" src="botanica/mata-der.webp" alt="">
+    <img class="esq-izq" src="botanica/esq-izq.webp" alt=""><img class="esq-der" src="botanica/esq-der.webp" alt="">
+  </div>
+  <button class="tarjeta" id="tarjeta" type="button">
+    <span class="tarjeta-pre">Para</span>
+    <span class="tarjeta-nombre" id="sobre-para"></span>
+    <span class="tarjeta-pista" id="intro-pista">Toca para abrir</span>
+  </button>
+</div>
+
+<main class="pagina" id="pagina">
+
+  <!-- ===== Portada ===== -->
+  <section class="portada" id="portada">
+    <div class="marco" id="marco" aria-hidden="true"><img class="esq-izq" src="botanica/esq-izq.webp" alt=""><img class="esq-der" src="botanica/esq-der.webp" alt=""><img class="mata-izq" src="botanica/mata-izq.webp" alt=""><img class="mata-der" src="botanica/mata-der.webp" alt=""></div>
+    <div class="portada-texto">
+      <p class="portada-pre" id="portada-pre"></p>
+      <div class="retrato">
+        <span class="ramito ra-izq"><img src="botanica/ramito.webp" alt=""></span>
+        <span class="ramito ra-der"><img src="botanica/ramito.webp" alt=""></span>
+        <img class="foto" id="foto" alt="">
+      </div>
+      <h1 class="portada-nombre" id="portada-nombre"></h1>
+      <div class="fecha" id="fecha">
+        <span class="fecha-lado" id="fecha-dia"></span>
+        <span class="fecha-centro"><svg viewBox="0 0 120 34" aria-hidden="true"><path id="arco" d="M6 34 Q60 -4 114 34" fill="none"/><text><textPath href="#arco" startOffset="50%" text-anchor="middle" id="fecha-mes"></textPath></text></svg><b id="fecha-num"></b></span>
+        <span class="fecha-lado" id="fecha-hora"></span>
+      </div>
+      <a class="btn btn-lleno" id="portada-boton" href="#rsvp">Confirmar asistencia</a>
+    </div>
+  </section>
+
+  <!-- ===== Carta ===== -->
+  <section class="seccion" id="carta-sec">
+    <h2 class="titulo" id="carta-titulo"></h2>
+    <p class="para sube" id="portada-para" hidden></p>
+    <p class="carta-texto sube" id="carta-texto"></p>
+    <p class="lugares sube" id="portada-lugares" hidden></p>
+    <div class="familia sube" id="familia"></div>
+
+    <div class="calendario sube" id="calendario">
+      <p class="rotulo" id="cal-mes"></p>
+      <div class="calendario-dias" id="cal-dias"></div>
+    </div>
+
+    <div class="reloj sube" role="timer" aria-live="off">
+      <div><b id="c-dias"></b><small>días</small></div>
+      <div><b id="c-horas"></b><small>horas</small></div>
+      <div><b id="c-min"></b><small>minutos</small></div>
+      <div><b id="c-seg"></b><small>segundos</small></div>
+    </div>
+  </section>
+
+  <!-- ===== Lugar ===== -->
+  <section class="seccion vino" id="lugar">
+    <img class="cascada" src="botanica/cascada.webp" alt="" width="1300" height="560">
+    <h2 class="titulo">La celebración</h2>
+    <p class="lugar-nombre sube" id="lugar-nombre"></p>
+    <p class="lugar-dir sube" id="lugar-dir"></p>
+    <p class="lugar-cuando sube" id="lugar-cuando"></p>
+    <div class="botones sube">
+      <a class="btn btn-lleno" id="btn-mapa" target="_blank" rel="noopener">Cómo llegar</a>
+      <a class="btn" id="btn-cal" target="_blank" rel="noopener">Agregar al calendario</a>
+    </div>
+  </section>
+
+  <!-- ===== Programa ===== -->
+  <section class="seccion" id="programa">
+    <h2 class="titulo">Programa</h2>
+    <div class="enredadera">
+      <svg viewBox="0 0 40 400" preserveAspectRatio="none" aria-hidden="true" id="guia"><path d="M20 0 C44 34 -4 66 20 100 S44 166 20 200 S-4 266 20 300 S44 366 20 400" vector-effect="non-scaling-stroke"/></svg>
+      <ol class="programa" id="programa-lista"></ol>
+    </div>
+  </section>
+
+  <!-- ===== Vestimenta ===== -->
+  <section class="seccion lila" id="vestimenta">
+    <h2 class="titulo">Vestimenta</h2>
+    <p class="rotulo sube" id="vest-tipo"></p>
+    <p class="vest-texto sube" id="vest-texto"></p>
+    <div class="paleta" id="vest-colores"></div>
+  </section>
+
+  <!-- ===== Galería ===== -->
+  <section class="seccion" id="galeria">
+    <h2 class="titulo">Mi sesión de fotos</h2>
+    <div class="galeria" id="galeria-grid"></div>
+  </section>
+
+  <!-- ===== Mesa de regalos ===== -->
+  <section class="seccion salvia" id="regalos">
+    <h2 class="titulo">Mesa de regalos</h2>
+    <p class="regalos-texto sube" id="regalos-texto"></p>
+    <div class="regalos-grid" id="regalos-grid"></div>
+  </section>
+
+  <!-- ===== Confirmación ===== -->
+  <section class="seccion" id="rsvp">
+    <img class="cascada" src="botanica/cascada.webp" alt="" width="1300" height="560" loading="lazy">
+    <h2 class="titulo">Confirma tu asistencia</h2>
+    <p class="rsvp-limite sube" id="rsvp-limite"></p>
+
+    <form class="formulario sube" id="form" novalidate>
+      <div class="campo">
+        <label for="f-nombre">Tu nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required>
+        <p class="error" id="e-nombre" aria-live="polite"></p>
+      </div>
+
+      <fieldset class="campo">
+        <legend>¿Nos acompañas?</legend>
+        <label class="opcion"><input type="radio" name="va" value="si"><span id="op-si">Sí, con mucho gusto</span></label>
+        <label class="opcion"><input type="radio" name="va" value="no"><span id="op-no">Lo siento, no podré asistir</span></label>
+        <p class="error" id="e-va" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="campo" id="campo-acomp">
+        <label for="f-acomp">Acompañantes</label>
+        <select id="f-acomp" name="acompanantes"></select>
+        <p class="ayuda" id="ayuda-acomp"></p>
+      </div>
+
+      <fieldset class="campo" id="campo-bebidas">
+        <legend>¿Qué menú prefieres? <small>(si vienen varios, pueden elegir más de uno)</small></legend>
+        <div class="bebidas" id="bebidas"></div>
+      </fieldset>
+
+      <div class="campo" id="campo-restr">
+        <label for="f-restr">Restricciones alimenticias <small>(opcional)</small></label>
+        <input id="f-restr" name="restricciones" type="text" maxlength="160" placeholder="Vegetariano, alergias…">
+      </div>
+
+      <button class="btn btn-lleno btn-enviar" type="submit" id="enviar">Enviar respuesta</button>
+      <p class="error" id="e-envio" aria-live="polite"></p>
+    </form>
+
+    <div class="gracias" id="gracias" hidden tabindex="-1">
+      <p class="titulo gracias-titulo" id="gracias-titulo"></p>
+      <p class="gracias-texto" id="gracias-texto"></p>
+      <fieldset class="plantar" id="plantar">
+        <legend>Planta tu flor en mi jardín</legend>
+        <div class="plantar-flores" id="plantar-flores"></div>
+        <p class="plantar-nota" id="plantar-nota" aria-live="polite">Elige una y mírala crecer aquí abajo.</p>
+      </fieldset>
+      <button class="enlace" id="cambiar" type="button">Cambiar mi respuesta</button>
+    </div>
+  </section>
+
+  <!-- ===== Cierre: el jardín ===== -->
+  <section class="cierre" id="cierre">
+    <p class="cierre-frase sube" id="cierre-frase"></p>
+    <p class="titulo cierre-nombres" id="cierre-nombres"></p>
+    <p class="cierre-fecha sube" id="cierre-fecha"></p>
+    <div class="jardin">
+      <div class="mi-flor" id="mi-flor" hidden><i></i><img id="mi-flor-img" alt=""><span><em id="mi-flor-nombre"></em></span></div>
+      <a class="mi-lugar" id="mi-lugar" href="#rsvp">Confirma y aquí crecerá tu flor</a>
+      <img class="prado" src="botanica/prado.webp" alt="" width="1300" height="640" loading="lazy">
+    </div>
+  </section>
+  <footer class="creditos">Invitación digital por <span class="marca">Lunaria</span></footer>
+</main>
+
+<!-- Lo importante, siempre a la mano -->
+<nav class="a-mano" id="a-mano" aria-label="Datos de la fiesta">
+  <span><b id="mano-fecha"></b><small id="mano-hora"></small></span>
+  <a class="btn" id="mano-mapa" target="_blank" rel="noopener">Mapa</a>
+  <a class="btn btn-lleno" id="mano-rsvp" href="#rsvp">Confirmar</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="evento.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
