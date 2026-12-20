@@ -80,7 +80,10 @@ window.EVENTO = {
   // ----------------------------------------------------------
   //  INVITADOS · su link: .../xv-renata/?i=CODIGO
   // ----------------------------------------------------------
+  // A quién saluda el link sin código (vacío = "Para: ti")
+  invitadoInicial: "l5r9",
   invitados: [
+    { codigo: "l5r9", nombre: "Familia López Reyes", lugares: 4, telefono: "" },
     { codigo: "f8p3", nombre: "Familia Pérez",  lugares: 4, telefono: "" },
     { codigo: "t2r6", nombre: "Tía Rosa",       lugares: 1, telefono: "" },
     { codigo: "k9m4", nombre: "Carlos y Ana",   lugares: 2, telefono: "" },

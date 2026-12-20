@@ -13,7 +13,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
   // ---------- ¿Quién abrió la invitación? ----------
-  const codigo = new URLSearchParams(location.search).get("i");
+  const codigo = new URLSearchParams(location.search).get("i") || E.invitadoInicial;
   const invitado = E.invitados.find((g) => g.codigo === codigo) || null;
   const varios = invitado ? invitado.lugares > 1 : false;
 
